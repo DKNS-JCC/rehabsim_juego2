@@ -1,0 +1,35 @@
+# Generado por Unity
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/Assets/_Recovery*
+
+# IDE
+.vs/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.pidb
+*.booproj
+
+# Compilados y claves
+*.apk
+*.aab
+*.unitypackage
+*.keystore
+.env
+
+# Restos de otros controles de versiones y ajustes personales
+.plastic/
+*.private.*
+.vscode/
+.claude/settings.local.json
+CLAUDE.local.md
