@@ -3,7 +3,9 @@
 Para cualquier IA o persona que toque este proyecto. Léela entera antes de cambiar nada.
 
 ## Qué es
-Juego de rehabilitación en VR para la plataforma KAT Walk Mini S con HTC Vive. Unity 6000.7.1f1, URP, SteamVR.
+Juego de rehabilitación en VR para la plataforma KAT Walk Mini S con HTC Vive. URP y SteamVR.
+
+**Unity 6000.0.49f1, exacta, para los dos.** No aceptes actualizar el proyecto ni sus paquetes: con Unity 6000.7 el paquete OpenVR no compila, y un proyecto convertido no vuelve atrás bien.
 Trabajan dos personas a la vez, cada una quizá con su propia IA. El diseño del juego aún no está decidido: no lo inventes, pregunta.
 
 ## Prohibido tocar
