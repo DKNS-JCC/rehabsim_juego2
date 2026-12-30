@@ -1,22 +1,22 @@
 using System;
 using System.Globalization;
 using System.IO;
-using System.Linq;
 using UnityEngine;
+using Valve.VR.InteractionSystem;
 
 namespace RehabSim
 {
     // Apunta tiempo y errores de cada intento en un CSV. No guarda datos del paciente
-    public class RegistroPalancas : MonoBehaviour
+    public class RegistroSala : MonoBehaviour
     {
-        private const string Cabecera = "fecha;dificultad;palancas;orden;segundos;errores;completada";
+        private const string Cabecera = "fecha;dificultad;piezas;detalle;segundos;errores;completada";
 
-        [SerializeField] private PuzlePalancas puzle;
+        [SerializeField] private PuzleConPasos puzle;
         [SerializeField] private string archivo = "sala_palancas.csv";
 
         private float inicio;
         private int errores;
-        private string orden;
+        private string detalle;
         private bool abierto;
         private bool conActividad;
 
@@ -25,16 +25,16 @@ namespace RehabSim
         private void OnEnable()
         {
             puzle.Preparado += Empezar;
-            puzle.Acertada += AlAcertar;
-            puzle.Fallada += AlFallar;
+            puzle.Acierto += AlAcertar;
+            puzle.Fallo += AlFallar;
             puzle.Terminado += AlTerminar;
         }
 
         private void OnDisable()
         {
             puzle.Preparado -= Empezar;
-            puzle.Acertada -= AlAcertar;
-            puzle.Fallada -= AlFallar;
+            puzle.Acierto -= AlAcertar;
+            puzle.Fallo -= AlFallar;
             puzle.Terminado -= AlTerminar;
             Cerrar(false);
         }
@@ -46,15 +46,15 @@ namespace RehabSim
             errores = 0;
             conActividad = false;
             abierto = true;
-            orden = string.Join("-", puzle.Orden.Select(palanca => palanca.Identidad.nombre));
+            detalle = puzle.Detalle;
         }
 
-        private void AlAcertar(Palanca palanca)
+        private void AlAcertar(SenalPalanca senal, Hand mano)
         {
             conActividad = true;
         }
 
-        private void AlFallar(Palanca palanca)
+        private void AlFallar(SenalPalanca senal, Hand mano)
         {
             conActividad = true;
             errores++;
@@ -73,7 +73,7 @@ namespace RehabSim
 
             string fecha = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
             string segundos = (Time.time - inicio).ToString("0.0", CultureInfo.InvariantCulture);
-            string linea = string.Join(";", fecha, puzle.Dificultad.name, puzle.Orden.Count, orden,
+            string linea = string.Join(";", fecha, puzle.NombreDificultad, puzle.Piezas, detalle,
                 segundos, errores, completada ? "si" : "no");
             try
             {

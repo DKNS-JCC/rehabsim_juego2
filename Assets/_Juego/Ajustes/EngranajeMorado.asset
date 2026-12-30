@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d9b504894344ee180094f34b662c4d4, type: 3}
+  m_Name: EngranajeMorado
+  m_EditorClassIdentifier: 
+  nombre: Morado
+  dientes: 22
+  color: {r: 0.5, g: 0.19999996, b: 0.65, a: 1}
+  silueta: {fileID: 4300000, guid: 5d9738d3176c4b84196d5b5c2760cfd7, type: 2}
+  simbolo: {fileID: 4300000, guid: 1c1ff5753a11d0d41b662ee407e8c5f9, type: 2}

@@ -1,11 +1,12 @@
 using UnityEngine;
+using Valve.VR.InteractionSystem;
 
 namespace RehabSim
 {
     // Enciende la señal que toca según lo que pasa en el puzle
-    public class SenalesPuzlePalancas : MonoBehaviour
+    public class SenalesPuzle : MonoBehaviour
     {
-        [SerializeField] private PuzlePalancas puzle;
+        [SerializeField] private PuzleConPasos puzle;
         [SerializeField] private AjustesSenales ajustes;
         [SerializeField] private AudioSource altavoz;
 
@@ -13,8 +14,8 @@ namespace RehabSim
         {
             puzle.Preparado += Apagar;
             puzle.Rearmado += Apagar;
-            puzle.Acertada += AlAcertar;
-            puzle.Fallada += AlFallar;
+            puzle.Acierto += AlAcertar;
+            puzle.Fallo += AlFallar;
             puzle.Terminado += AlTerminar;
         }
 
@@ -22,24 +23,24 @@ namespace RehabSim
         {
             puzle.Preparado -= Apagar;
             puzle.Rearmado -= Apagar;
-            puzle.Acertada -= AlAcertar;
-            puzle.Fallada -= AlFallar;
+            puzle.Acierto -= AlAcertar;
+            puzle.Fallo -= AlFallar;
             puzle.Terminado -= AlTerminar;
         }
 
         private void Apagar()
         {
-            foreach (Palanca palanca in puzle.Orden) palanca.Senal.Apagar();
+            foreach (SenalPalanca senal in puzle.Senales) senal.Apagar();
         }
 
-        private void AlAcertar(Palanca palanca)
+        private void AlAcertar(SenalPalanca senal, Hand mano)
         {
-            palanca.Senal.Acertar(palanca.UltimaMano);
+            senal.Acertar(mano);
         }
 
-        private void AlFallar(Palanca palanca)
+        private void AlFallar(SenalPalanca senal, Hand mano)
         {
-            palanca.Senal.Fallar(palanca.UltimaMano);
+            senal.Fallar(mano);
         }
 
         private void AlTerminar()

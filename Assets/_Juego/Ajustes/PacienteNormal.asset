@@ -13,3 +13,9 @@ MonoBehaviour:
   m_Name: PacienteNormal
   m_EditorClassIdentifier: 
   alturaPalancas: 0.8
+  alturaMesas: 0.85
+  variacionMesas: 0.1
+  alturaMecanismo: 1.25
+  piezasBajas: 0
+  alturaPiezasBajas: 0.4
+  agarreConUnaPulsacion: 0

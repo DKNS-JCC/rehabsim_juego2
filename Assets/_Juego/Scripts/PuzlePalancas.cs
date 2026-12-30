@@ -1,12 +1,12 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
-using Random = UnityEngine.Random;
 
 namespace RehabSim
 {
-    public class PuzlePalancas : MonoBehaviour
+    public class PuzlePalancas : PuzleConPasos
     {
         [Serializable]
         private struct Puesto
@@ -18,7 +18,6 @@ namespace RehabSim
         // Altura a la que está montada la palanca en el pedestal, sobre el suelo
         private const float AlturaMontaje = 0.8f;
 
-        [SerializeField] private Puzle puzle;
         [SerializeField] private AjustesPalanca ajustes;
         [SerializeField] private AjustesDificultadPalancas dificultad;
         [SerializeField] private AjustesPaciente paciente;
@@ -29,14 +28,12 @@ namespace RehabSim
         private float[] alturasSuelo;
         private int siguiente;
 
-        public event Action Preparado;
-        public event Action<Palanca> Acertada;
-        public event Action<Palanca> Fallada;
-        public event Action Rearmado;
-        public event Action Terminado;
-
         public IReadOnlyList<Palanca> Orden => orden;
         public AjustesDificultadPalancas Dificultad => dificultad;
+        public override string NombreDificultad => dificultad.name;
+        public override int Piezas => orden.Count;
+        public override string Detalle => string.Join("-", orden.Select(palanca => palanca.Identidad.nombre));
+        public override IEnumerable<SenalPalanca> Senales => orden.Select(palanca => palanca.Senal);
 
         private void Awake()
         {
@@ -54,13 +51,8 @@ namespace RehabSim
             foreach (Puesto puesto in puestos) puesto.palanca.Accionada -= AlAccionar;
         }
 
-        private void Start()
-        {
-            Preparar();
-        }
-
-        // Coloca las palancas y elige el orden. Lo llama también Puzle al reiniciar
-        public void Preparar()
+        // Coloca las palancas y elige el orden
+        public override void Preparar()
         {
             StopAllCoroutines();
             siguiente = 0;
@@ -77,18 +69,9 @@ namespace RehabSim
                 if (i < cantidad) orden.Add(puestos[i].palanca);
             }
 
-            if (dificultad.ordenAleatorio) Barajar();
+            if (dificultad.ordenAleatorio) Barajar(orden);
             Rearmar();
-            Preparado?.Invoke();
-        }
-
-        private void Barajar()
-        {
-            for (int i = orden.Count - 1; i > 0; i--)
-            {
-                int otro = Random.Range(0, i + 1);
-                (orden[i], orden[otro]) = (orden[otro], orden[i]);
-            }
+            AvisarPreparado();
         }
 
         private void AlAccionar(Palanca palanca)
@@ -98,23 +81,21 @@ namespace RehabSim
             if (palanca != orden[siguiente])
             {
                 foreach (Palanca otra in orden) otra.Activa = false;
-                Fallada?.Invoke(palanca);
+                AvisarFallo(palanca.Senal, palanca.UltimaMano);
                 StartCoroutine(RearmarTrasPausa());
                 return;
             }
 
             siguiente++;
-            Acertada?.Invoke(palanca);
-            if (siguiente < orden.Count) return;
-            puzle.Resolver();
-            Terminado?.Invoke();
+            AvisarAcierto(palanca.Senal, palanca.UltimaMano);
+            if (siguiente == orden.Count) Terminar();
         }
 
         private IEnumerator RearmarTrasPausa()
         {
             yield return new WaitForSeconds(ajustes.pausaTrasError);
             Rearmar();
-            Rearmado?.Invoke();
+            AvisarRearmado();
         }
 
         private void Rearmar()

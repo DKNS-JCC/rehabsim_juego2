@@ -2028,9 +2028,9 @@ GameObject:
   - component: {fileID: 370950368129293335}
   - component: {fileID: 251439369675195246}
   - component: {fileID: 993216044663182397}
-  - component: {fileID: 7246549506859983891}
   - component: {fileID: 2773476525812186575}
-  - component: {fileID: 5389482132633335623}
+  - component: {fileID: 5597371483757955800}
+  - component: {fileID: 7240653367694067679}
   m_Layer: 0
   m_Name: Puzle
   m_TagString: Untagged
@@ -2151,21 +2151,6 @@ MonoBehaviour:
     pedestal: {fileID: 5245434025037678245}
   - palanca: {fileID: 2526098770905082115}
     pedestal: {fileID: 7938450403305492028}
---- !u!114 &7246549506859983891
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 704501131185484714}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 87049ad385cd22a48b709738e6fc5f7a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  puzle: {fileID: 993216044663182397}
-  ajustes: {fileID: 11400000, guid: 9bfbc4c41d6b7e0448daf43cc0fd64a3, type: 2}
-  altavoz: {fileID: 2773476525812186575}
 --- !u!82 &2773476525812186575
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2263,7 +2248,7 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &5389482132633335623
+--- !u!114 &5597371483757955800
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2272,7 +2257,22 @@ MonoBehaviour:
   m_GameObject: {fileID: 704501131185484714}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4a0a655f7c5f69348b3a613113d45397, type: 3}
+  m_Script: {fileID: 11500000, guid: 6d03df616e664f87bf1a0cda44905093, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  puzle: {fileID: 993216044663182397}
+  ajustes: {fileID: 11400000, guid: 9bfbc4c41d6b7e0448daf43cc0fd64a3, type: 2}
+  altavoz: {fileID: 2773476525812186575}
+--- !u!114 &7240653367694067679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 704501131185484714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbbcdcb624ba44d7985d7c3e12442f33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   puzle: {fileID: 993216044663182397}

@@ -4,7 +4,7 @@ using Valve.VR.InteractionSystem;
 
 namespace RehabSim
 {
-    // Luz, sonido y vibración de una palanca
+    // Luz, sonido y vibración de una pieza: una palanca o un eje
     public class SenalPalanca : MonoBehaviour
     {
         [SerializeField] private AjustesSenales ajustes;
