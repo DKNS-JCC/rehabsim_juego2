@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp:RehabSim:AjustesPuerta
   altura: 2.6
   duracion: 3
+  sonido: {fileID: 8300000, guid: d329fa9dd2016ac4aa90f998c55ab254, type: 3}

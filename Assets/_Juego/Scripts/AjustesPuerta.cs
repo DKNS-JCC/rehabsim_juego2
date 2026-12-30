@@ -7,5 +7,6 @@ namespace RehabSim
     {
         [Min(0f)] public float altura = 2.6f;
         [Min(0.1f)] public float duracion = 3f;
+        public AudioClip sonido;
     }
 }

@@ -5,6 +5,8 @@ namespace RehabSim
     public class Puerta : MonoBehaviour
     {
         [SerializeField] private AjustesPuerta ajustes;
+        [Tooltip("Opcional")]
+        [SerializeField] private AudioSource altavoz;
 
         private Vector3 posicionCerrada;
         private float progreso;
@@ -17,7 +19,16 @@ namespace RehabSim
 
         public void Abrir()
         {
+            if (abriendo) return;
             abriendo = true;
+            if (altavoz != null && ajustes.sonido != null) altavoz.PlayOneShot(ajustes.sonido);
+        }
+
+        public void Cerrar()
+        {
+            abriendo = false;
+            progreso = 0f;
+            transform.localPosition = posicionCerrada;
         }
 
         private void Update()

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a78978123a955d46a141192b07e97c1, type: 3}
+  m_Name: SenalesNormal
+  m_EditorClassIdentifier: 
+  apagado: {r: 0.12, g: 0.12, b: 0.12, a: 1}
+  acierto: {r: 0.2, g: 1, b: 0.35, a: 1}
+  error: {r: 1, g: 0.35, b: 0.1, a: 1}
+  parpadeosPorSegundo: 1.5
+  sonidoAcierto: {fileID: 8300000, guid: dd10a011f36ae9f42b82a7dc63b7bfca, type: 3}
+  sonidoError: {fileID: 8300000, guid: e570f6ed1c5401e49b31f36bc907a97a, type: 3}
+  sonidoResuelto: {fileID: 8300000, guid: 21174c580bf767045b59ccb544b2e535, type: 3}
+  duracionAcierto: 0.1
+  duracionError: 0.4
+  frecuencia: 80
+  intensidad: 0.6

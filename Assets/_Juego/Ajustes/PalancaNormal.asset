@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5785b2a98e2c0745947cac8082d691d, type: 3}
   m_Name: PalancaNormal
   m_EditorClassIdentifier: 
+  modo: 0
+  recorridoNecesario: 0.8
+  distanciaMaxima: 0.5
   anguloSubida: 30
   anguloBajada: -45
   gradosPorSegundo: 120
